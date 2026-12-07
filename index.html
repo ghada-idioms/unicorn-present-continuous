@@ -123,7 +123,7 @@ function hero(c){var h=$("hero");h.classList.remove("jump","shake");void h.offse
 function drawSh(){var s="";for(var k=0;k<3;k++)s+=k<shields?"💖":"🤍";$("sh").textContent=s}
 function show(id){["start","play","end"].forEach(function(x){$(x).classList.toggle("hidden",x!==id)})}
 function start(){i=0;shields=3;score=0;order=shuffle(QS.map(function(_,k){return k}));$("rainbow").style.display="none";show("play");load()}
-function load(){locked=false;var q=QS[order[i]];$("prog").textContent="Question "+(i+1)+" / "+N;$("pb").style.width=(i/N*100)+"%";drawSh();$("inst").innerHTML=q[0]+'<br><span class="ar">'+q[1]+'</span>';$("q").textContent=q[2];$("msg").textContent="";$("next").classList.add("hidden");
+function load(){locked=false;var q=QS[order[i]];$("prog").textContent="Question "+(i+1)+" / "+N;$("pb").style.width=(i/N*100)+"%";drawSh();$("inst").innerHTML=q[0];$("q").textContent=q[2];$("msg").textContent="";$("next").classList.add("hidden");
  var box=$("opts");box.innerHTML="";
  shuffle(q[3].map(function(t,k){return {t:t,c:k===q[4]}})).forEach(function(o){var b=document.createElement("button");b.className="btn opt";b.textContent=o.t;b.onclick=function(){pick(b,o.c)};b.dataset.c=o.c?"1":"";box.appendChild(b)})}
 function pick(b,ok){if(locked)return;locked=true;ctx();var q=QS[order[i]];
